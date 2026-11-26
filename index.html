@@ -8,6 +8,13 @@
 <meta property="og:title" content="Reta Final SEMA-MT 2026">
 <meta property="og:description" content="101 flashcards e 52 questões inéditas, com gabarito comentado. Prova em 13/12/2026.">
 <meta property="og:image" content="capa.png">
+<!-- Meta Pixel (conjunto de dados "venda") -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','224763440283599');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=224763440283599&ev=PageView&noscript=1"></noscript>
 <style>
 :root{
   --bg:#f6faf8; --ink:#0b2b33; --muted:#4a6670; --card:#ffffff; --line:#d7e6e1;
@@ -112,8 +119,22 @@ footer{background:#e6efec;padding:28px 0;font-size:13.5px;color:var(--muted)}
   <div class="wrap">
     <div class="card" style="border:2px solid var(--green);padding-bottom:18px">
       <h2 style="margin-bottom:8px">Veja antes de comprar: amostra grátis</h2>
-      <p>Baixe um PDF com <b>20 flashcards e 10 questões</b> do kit, com gabarito comentado, e veja o formato e o nível do material. Sem cadastro.</p>
-      <a class="btn" href="amostra-gratis-reta-final-sema-mt-2026.pdf" download data-cta="amostra" style="background:#fff;color:var(--ink);border:2px solid var(--green);box-shadow:none">Baixar a amostra grátis (PDF)</a>
+      <p>Receba um PDF com <b>20 flashcards e 10 questões</b> do kit, com gabarito comentado, e veja o formato e o nível do material.</p>
+      <form id="form-amostra" novalidate>
+        <label for="email" class="small" style="display:block;margin-bottom:6px">Seu melhor e-mail</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com" required
+               style="width:100%;font-size:17px;padding:13px 14px;border:2px solid var(--line);border-radius:10px;margin-bottom:10px">
+        <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:12px">
+          <input id="aceite" type="checkbox" style="margin-top:3px">
+          <span>Aceito receber a amostra e avisos sobre o kit neste e-mail. Posso pedir a exclusão a qualquer momento, pelo Instagram @eng.wiullyqueiroz.</span>
+        </label>
+        <p id="erro-amostra" class="small" style="color:#b3402b;display:none;margin-bottom:8px"></p>
+        <button class="btn" type="submit" data-cta="amostra" style="width:100%;border:2px solid var(--green);background:#fff;color:var(--ink);box-shadow:none;cursor:pointer;font-family:inherit">Receber a amostra grátis</button>
+      </form>
+      <div id="ok-amostra" style="display:none">
+        <p><b>Pronto!</b> Se o download não começou, use o botão abaixo.</p>
+        <a class="btn" href="amostra-gratis-reta-final-sema-mt-2026.pdf" download>Baixar a amostra (PDF)</a>
+      </div>
     </div>
   </div>
 </section>
@@ -178,6 +199,7 @@ footer{background:#e6efec;padding:28px 0;font-size:13.5px;color:var(--muted)}
 
 <footer>
   <div class="wrap">
+    <p>Esta página usa o Pixel da Meta para medir o resultado dos anúncios e guarda o e-mail informado para enviar a amostra e avisos sobre o kit.</p>
     <p>Material independente, sem vínculo com a SEMA-MT nem com a Cesgranrio. Conteúdo elaborado com base no Edital nº 1/2026 e nos textos oficiais das normas citadas. As questões são inéditas, escritas no estilo da banca, e não são questões reais da prova. Pode conter erros. O kit cobre temas selecionados, não o programa inteiro. Não há garantia de aprovação.</p>
   </div>
 </footer>
@@ -196,6 +218,32 @@ footer{background:#e6efec;padding:28px 0;font-size:13.5px;color:var(--muted)}
     document.querySelector(".js-prazo").style.display="none";
     document.querySelector(".js-cupom").style.display="none";
   }
+  // Eventos do Pixel: clique em comprar = InitiateCheckout
+  document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){
+    a.addEventListener("click",function(){ try{ fbq("track","InitiateCheckout",{value:29.25,currency:"BRL",content_name:"Reta Final SEMA-MT 2026"}); }catch(e){} });
+  });
+
+  // Amostra grátis: pede o e-mail, grava no Google Formulários e libera o PDF
+  var FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLScRRcTt9bSZu29pDn-6wXbwAT5Dnw6gL-XcplVB_Bep36Ho3Q/formResponse";
+  var PDF="amostra-gratis-reta-final-sema-mt-2026.pdf";
+  var f=document.getElementById("form-amostra");
+  if(f){f.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var email=document.getElementById("email").value.trim();
+    var erro=document.getElementById("erro-amostra");
+    erro.style.display="none";
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){erro.textContent="Digite um e-mail válido.";erro.style.display="block";return;}
+    if(!document.getElementById("aceite").checked){erro.textContent="Marque a caixa para receber a amostra.";erro.style.display="block";return;}
+    var body=new URLSearchParams();body.append("entry.509025101",email);
+    var liberar=function(){
+      try{fbq("track","Lead",{content_name:"Amostra grátis"});}catch(e){}
+      f.style.display="none";
+      document.getElementById("ok-amostra").style.display="block";
+      var a=document.createElement("a");a.href=PDF;a.download="";document.body.appendChild(a);a.click();a.remove();
+    };
+    fetch(FORM_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()}).then(liberar,liberar);
+  });}
+
   var b=document.getElementById("copiar");
   if(b){b.addEventListener("click",function(){
     var t=document.getElementById("cupom").textContent;
