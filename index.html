@@ -178,14 +178,14 @@ footer{background:#e6efec;padding:28px 0;font-size:13.5px;color:var(--muted)}
 <section style="background:#fff">
   <div class="wrap">
     <div class="price" id="oferta">
-      <div class="small" style="color:#a9c4cb">Oferta de lançamento</div>
+      <div class="small js-rotulo" style="color:#a9c4cb">Oferta de lançamento</div>
       <div class="old js-antigo">de R$ 39,00 por</div>
       <div class="now js-preco-grande">R$ 29,25</div>
       <div class="js-detalhe">com o cupom <b>LANCAMENTO</b> (25% de desconto)</div>
       <div class="deadline js-prazo">Válido até 30/11/2026, às 23:59</div>
       <div class="coupon js-cupom"><code id="cupom">LANCAMENTO</code><button type="button" id="copiar">Copiar</button></div>
       <a class="btn" href="https://pay.kiwify.com.br/Z92fNYE" data-cta="oferta">Comprar agora</a>
-      <p class="small" style="color:#a9c4cb;margin:0">Digite o cupom no campo indicado na tela de pagamento. Pix ou cartão de crédito.</p>
+      <p class="small js-dica" style="color:#a9c4cb;margin:0">Digite o cupom no campo indicado na tela de pagamento. Pix ou cartão de crédito.</p>
     </div>
     <p style="text-align:center;margin-top:14px"><b>Garantia de 7 dias:</b> se o material não for o que você esperava, peça o reembolso em até 7 dias após a compra.</p>
     <p class="small" style="text-align:center;margin-top:6px">Compra pela Kiwify, plataforma de pagamento. Vale a regra padrão da plataforma de reembolso em até 7 dias, conforme o Código de Defesa do Consumidor.</p>
@@ -214,7 +214,7 @@ footer{background:#e6efec;padding:28px 0;font-size:13.5px;color:var(--muted)}
     <details><summary>Pode ter erro?</summary><p>Nenhum material é infalível. Se encontrar um erro, avise pelo contato da compra e ele será corrigido na próxima atualização.</p></details>
     <details><summary>Como eu recebo?</summary><p>Por link de download na plataforma, logo após o pagamento aprovado.</p></details>
     <details><summary>Quais formas de pagamento?</summary><p>Pix e cartão de crédito.</p></details>
-    <p style="margin-top:18px"><b>Faltam poucos dias para 13/12.</b> Baixe a amostra, veja se combina com o seu jeito de estudar e, se fizer sentido, leve o kit com o cupom até 30/11. Não garantimos aprovação: é material de revisão.</p>
+    <p style="margin-top:18px"><b>Faltam poucos dias para 13/12.</b> Baixe a amostra, veja se combina com o seu jeito de estudar e, se fizer sentido, leve o kit completo por R$ 39,00. Não garantimos aprovação: é material de revisão.</p>
     <a class="btn" href="https://pay.kiwify.com.br/Z92fNYE" data-cta="faq">Quero o kit</a>
   </div>
 </section>
@@ -240,10 +240,12 @@ footer{background:#e6efec;padding:28px 0;font-size:13.5px;color:var(--muted)}
     document.querySelector(".js-detalhe").textContent="pagamento único, acesso imediato";
     document.querySelector(".js-prazo").style.display="none";
     document.querySelector(".js-cupom").style.display="none";
+    document.querySelector(".js-rotulo").textContent="Kit completo";
+    document.querySelector(".js-dica").textContent="Pix ou cartão de crédito. Garantia de 7 dias.";
   }
   // Eventos do Pixel: clique em comprar = InitiateCheckout
   document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){
-    a.addEventListener("click",function(){ try{ fbq("track","InitiateCheckout",{value:29.25,currency:"BRL",content_name:"Reta Final SEMA-MT 2026"}); }catch(e){} });
+    a.addEventListener("click",function(){ try{ fbq("track","InitiateCheckout",{value:(Date.now()>new Date("2026-11-30T23:59:59-03:00").getTime()?39:29.25),currency:"BRL",content_name:"Reta Final SEMA-MT 2026"}); }catch(e){} });
   });
 
   // Amostra grátis: pede o e-mail, grava no Google Formulários e libera o PDF
